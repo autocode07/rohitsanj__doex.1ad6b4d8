@@ -111,26 +111,20 @@ class LatinSquare:
                     if treatment == data[0]:
                         temp.append(float(data[1]))
             treatments_data.append(temp)
-
-        return treatments_data
-
     def _handle_1_missing(self, location):
         i, j = location
         v = self.treatments_values.shape[0]
-
-        combined_data = np.dstack((self.treatments_order, self.treatments_values))
         treatments_data = self._create_treatments_data(combined_data)
-
-        treatment = self.treatments_order[i, j]
         R = np.nansum(self.treatments_values[i, :])
-        C = np.nansum(self.treatments_values[:, j])
 
         T = None
         for t, data in zip(self.treatments, treatments_data):
             if treatment == t:
-                T = np.nansum(data)
                 break
 
+        S = np.nansum(self.treatments_values)
+
+        self.treatments_values[i, j] = (v * (R + C + T) - 2 * S) / ((v - 1) * (v - 2))
         S = np.nansum(self.treatments_values)
 
         self.treatments_values[i, j] = (v * (R + C + T) - 2 * S) / ((v - 1) * (v - 2))
