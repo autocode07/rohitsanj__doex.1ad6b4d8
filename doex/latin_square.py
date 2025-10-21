@@ -103,6 +103,9 @@ class LatinSquare:
             raise ValueError("Symbols in treatments_order are not same across all rows")
 
     def _create_treatments_data(self, combined_data):
+        # First, we need to populate self.treatments with unique treatment identifiers
+        self.treatments = list(np.unique(self.treatments_order))
+    
         treatments_data = []
         for treatment in self.treatments:
             temp = []
