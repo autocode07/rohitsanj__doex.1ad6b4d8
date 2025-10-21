@@ -96,11 +96,35 @@ class LatinSquare:
         )
 
     def _validate_treatments_order(self):
-        for row in self.treatments_order:
-            self.treatments = list(set(self.treatments + list(row)))
-
-        if len(self.treatments) != len(self.treatments_order[0]):
-            raise ValueError("Symbols in treatments_order are not same across all rows")
+        """TODO: Implement this function"""
+        # Check if the array is square
+        n_rows, n_cols = self.treatments_order.shape
+        if n_rows != n_cols:
+            raise ValueError("treatments_order must be a square array")
+    
+        n = n_rows
+    
+        # Get unique treatments
+        unique_treatments = np.unique(self.treatments_order)
+    
+        # Check if number of unique treatments equals the dimension
+        if len(unique_treatments) != n:
+            raise ValueError(f"Number of unique treatments ({len(unique_treatments)}) must equal the dimension ({n})")
+    
+        # Check each row has all treatments exactly once
+        for i in range(n):
+            row_treatments = np.unique(self.treatments_order[i, :])
+            if len(row_treatments) != n or not np.array_equal(np.sort(row_treatments), np.sort(unique_treatments)):
+                raise ValueError(f"Row {i} does not contain each treatment exactly once")
+    
+        # Check each column has all treatments exactly once
+        for j in range(n):
+            col_treatments = np.unique(self.treatments_order[:, j])
+            if len(col_treatments) != n or not np.array_equal(np.sort(col_treatments), np.sort(unique_treatments)):
+                raise ValueError(f"Column {j} does not contain each treatment exactly once")
+    
+        # Populate the treatments list
+        self.treatments = list(unique_treatments)
 
     def _create_treatments_data(self, combined_data):
         treatments_data = []
