@@ -117,12 +117,11 @@ class RandomizedCompleteBlockDesign_MissingValues(RandomizedCompleteBlockDesign)
         super().__init__(self.data)
 
     def handle_missing(self, data, locations):
-        if len(locations) == 1:
-            return self._missing_1_value(data, locations[0])
-        elif len(locations) == 2:
-            return self._missing_2_values(data, locations)
-        else:
-            raise Exception("Data must have either 1 or 2 missing values")
+        """TODO: Implement this function"""
+        if self.num_missing == 1:
+            self._missing_1_value(data, locations[0])
+        elif self.num_missing == 2:
+            self._missing_2_values(data, locations)
 
     def _missing_1_value(self, data, location):
         k, r = data.shape  # k treatments, r replications
